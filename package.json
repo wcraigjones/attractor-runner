@@ -1,0 +1,21 @@
+{
+  "name": "attractor-runner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "attractor": "./bin/attractor.js"
+  },
+  "scripts": {
+    "test:conformance": "PATH=$(pwd)/scripts/bin:$PATH ATTRACTOR_BIN=$(pwd)/bin/attractor.js /tmp/fkyeah/conformance/run-all.sh",
+    "test:conformance:core": "PATH=$(pwd)/scripts/bin:$PATH ATTRACTOR_BIN=$(pwd)/bin/attractor.js /tmp/fkyeah/conformance/run-all.sh 01-parsing && PATH=$(pwd)/scripts/bin:$PATH ATTRACTOR_BIN=$(pwd)/bin/attractor.js /tmp/fkyeah/conformance/run-all.sh 02-validation && PATH=$(pwd)/scripts/bin:$PATH ATTRACTOR_BIN=$(pwd)/bin/attractor.js /tmp/fkyeah/conformance/run-all.sh 03-execution && PATH=$(pwd)/scripts/bin:$PATH ATTRACTOR_BIN=$(pwd)/bin/attractor.js /tmp/fkyeah/conformance/run-all.sh 04-context && PATH=$(pwd)/scripts/bin:$PATH ATTRACTOR_BIN=$(pwd)/bin/attractor.js /tmp/fkyeah/conformance/run-all.sh 05-parallel && PATH=$(pwd)/scripts/bin:$PATH ATTRACTOR_BIN=$(pwd)/bin/attractor.js /tmp/fkyeah/conformance/run-all.sh 06-artifacts"
+  },
+  "dependencies": {
+    "@mariozechner/pi-agent-core": "^0.55.3",
+    "@mariozechner/pi-ai": "^0.55.3",
+    "dotenv": "^16.4.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

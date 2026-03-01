@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -lt 2 ]]; then
+  echo "usage: timeout SECONDS COMMAND [ARG...]" >&2
+  exit 2
+fi
+
+duration="$1"
+shift
+
+flag="$(mktemp -t attractor-timeout.XXXXXX)"
+rm -f "$flag"
+
+"$@" &
+child_pid=$!
+
+(
+  sleep "$duration"
+  echo timeout >"$flag"
+  kill -TERM "$child_pid" 2>/dev/null || true
+  sleep 1
+  kill -KILL "$child_pid" 2>/dev/null || true
+) &
+watchdog_pid=$!
+
+status=0
+if ! wait "$child_pid"; then
+  status=$?
+fi
+
+kill "$watchdog_pid" 2>/dev/null || true
+wait "$watchdog_pid" 2>/dev/null || true
+
+if [[ -f "$flag" ]]; then
+  rm -f "$flag"
+  exit 124
+fi
+
+rm -f "$flag"
+exit "$status"
